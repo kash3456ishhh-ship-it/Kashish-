@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Private Chat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      border-radius: 5px;
+      border: none;
+    }
+    #chat {
+      margin-top: 20px;
+      border: 1px solid #444;
+      padding: 10px;
+      height: 200px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+
+<h2>🔒 Private Chat</h2>
+
+<input id="msg" placeholder="Type message..." />
+<button onclick="send()">Send</button>
+
+<div id="chat"></div>
+
+<script>
+  function send() {
+    const msg = document.getElementById("msg").value;
+    if(msg.trim() !== ""){
+      document.getElementById("chat").innerHTML += "<p>🧑‍💬 " + msg + "</p>";
+      document.getElementById("msg").value = "";
+    }
+  }
+</script>
+
+</body>
+</html>
